@@ -5,11 +5,13 @@ import { Loader2 } from "lucide-react"; // spinner icon
 import './App.css'
 const API = "http://localhost:5000/api/analyze";
 
+
 export default function App() {
   const [mode, setMode] = useState("math");
   const [result, setResult] = useState("");
   const [loading, setLoading] = useState(false);
-
+  const [writeMode,setWriteMode]=useState("canvas");
+  
   async function handleCapture(file) {
     setLoading(true);
     setResult("");
@@ -48,11 +50,26 @@ export default function App() {
             <option value="math">Math Solver</option>
             <option value="translation">Translation</option>
             <option value="object-detection">Object Detection</option>
+            <option value="gesture-recognition">Gesture recognition</option>
+            <option value="sign-language">Sign Language</option>
+            <option value="outfit-rating">Rate My Outfit</option>
           </select>
+          
 
           <div className="mt-4">
-            <VideoCapture onCapture={handleCapture} disabled={loading} />
+            <VideoCapture onCapture={handleCapture} disabled={loading} writeMode={writeMode}/>
           </div>
+          <label className="p-2 " >
+            Write Mode:
+            <select
+              className="border-2 rounded m-2 bg-gray-900"
+              value={writeMode}
+              onChange={(e) => setWriteMode(e.target.value)}
+            >
+              <option value="canvas">Canvas Draw</option>
+              <option value="air">Air Draw</option>
+            </select>
+          </label>
         </div>
 
         {/* Right - Results Section */}

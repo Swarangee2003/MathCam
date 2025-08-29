@@ -6,6 +6,7 @@ import { processWithGemini } from "./gemini.js";
 
 const app = express();
 app.use(cors());
+app.use(express.json());
 
 const upload = multer({ storage: multer.memoryStorage() });
 
